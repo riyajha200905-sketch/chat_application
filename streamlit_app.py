@@ -35,6 +35,13 @@ def get_messages():
     conn.close()
     return data
 
+def clear_messages():
+    conn = sqlite3.connect(DB_FILE)
+    c = conn.cursor()
+    c.execute('DELETE FROM messages')
+    conn.commit()
+    conn.close()
+
 # Page Config
 st.set_page_config(page_title="Streamlit Chat", page_icon="💬", layout="centered")
 
@@ -95,6 +102,10 @@ else:
     if st.sidebar.button("Logout"):
         add_message("System", f"{st.session_state.username} has left the chat.")
         st.session_state.username = ""
+        st.rerun()
+
+    if st.sidebar.button("Clear All Chats"):
+        clear_messages()
         st.rerun()
 
     # Display Messages
